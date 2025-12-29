@@ -1,0 +1,456 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders - MyShop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --accent-color: #f59e0b;
+            --text-color: #1f2937;
+            --text-light: #6b7280;
+            --light-gray: #f9fafb;
+            --white: #ffffff;
+            --border-color: #e5e7eb;
+            --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 35px -5px rgba(0, 0, 0, 0.15);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            color: var(--text-color);
+            background-color: var(--light-gray);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        nav {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1.25rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.75rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+            transition: var(--transition);
+            letter-spacing: -0.02em;
+        }
+
+        .orders-container {
+            max-width: 1280px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            color: var(--text-color);
+        }
+
+        .order-card {
+            background: var(--white);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .order-card:hover {
+            box-shadow: var(--shadow-lg);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid var(--border-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .order-id {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .order-date {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .order-status {
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .status-pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-processing {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .status-shipped {
+            background: #e0e7ff;
+            color: #4338ca;
+        }
+
+        .status-completed {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-cancelled {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .order-details {
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-row {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: var(--text-color);
+            min-width: 120px;
+        }
+
+        .detail-value {
+            color: var(--text-light);
+        }
+
+        .order-items {
+            background: var(--light-gray);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+        }
+
+        .items-title {
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-color);
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .order-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-info {
+            flex: 1;
+        }
+
+        .item-name {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+            font-size: 1.05rem;
+        }
+
+        .item-details-row {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .item-category {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .item-quantity {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--white);
+            padding: 0.25rem 0.75rem;
+            border-radius: 0.5rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+        }
+
+        .quantity-badge {
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 0.15rem 0.5rem;
+            border-radius: 0.375rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .item-pricing {
+            text-align: right;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            align-items: flex-end;
+        }
+
+        .item-unit-price {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        .item-subtotal {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+
+        .order-total {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 1rem;
+            margin-top: 1rem;
+            border-top: 2px solid var(--border-color);
+            font-size: 1.25rem;
+            font-weight: 800;
+        }
+
+        .empty-orders {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: var(--white);
+            border-radius: 1rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .empty-orders h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-color);
+        }
+
+        .empty-orders p {
+            color: var(--text-light);
+            margin-bottom: 2rem;
+        }
+
+        .btn-shop {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn-shop:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        @media (max-width: 768px) {
+            .order-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.75rem;
+            }
+
+            .item-pricing {
+                align-items: flex-start;
+                width: 100%;
+            }
+
+            .item-details-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/shop" class="logo">MyShop</a>
+        </nav>
+    </header>
+
+    <div class="orders-container">
+        <h1 class="section-title">My Orders</h1>
+        <div id="orders-list">
+            <p class="loading">Loading your orders...</p>
+        </div>
+    </div>
+
+    <script src="{% static 'shop/js/auth.js' %}"></script>
+    <script>
+        // Authentication guard
+        if (!requireAuth()) {
+            // Will redirect to login
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            await loadOrders();
+        });
+
+        async function loadOrders() {
+            const userId = getCurrentUserId();
+            const container = document.getElementById('orders-list');
+
+            try {
+                const response = await fetch(`/shop/api/orders/?user_id=${userId}`);
+                if (!response.ok) throw new Error('Failed to fetch orders');
+
+                const orders = await response.json();
+
+                if (orders.length === 0) {
+                    container.innerHTML = `
+                        <div class="empty-orders">
+                            <h3>No orders yet</h3>
+                            <p>You haven't placed any orders. Start shopping to see your orders here!</p>
+                            <a href="/shop/" class="btn-shop">Start Shopping</a>
+                        </div>
+                    `;
+                    return;
+                }
+
+                // Display orders
+                container.innerHTML = orders.map(order => {
+                    const orderDate = new Date(order.created_at).toLocaleDateString('en-US', {
+                        year: 'numeric',
+                        month: 'long',
+                        day: 'numeric'
+                    });
+
+                    const statusClass = `status-${order.status}`;
+                    
+                    // Calculate total items quantity
+                    const totalItems = order.items.reduce((sum, item) => sum + item.quantity, 0);
+
+                    return `
+                        <div class="order-card">
+                            <div class="order-header">
+                                <div>
+                                    <div class="order-id">Order #${order.order_id}</div>
+                                    <div class="order-date">${orderDate}</div>
+                                </div>
+                                <div class="order-status ${statusClass}">${order.status}</div>
+                            </div>
+
+                            <div class="order-details">
+                                <div class="detail-row">
+                                    <span class="detail-label">Delivery Address:</span>
+                                    <span class="detail-value">${order.address}</span>
+                                </div>
+                                ${order.description ? `
+                                <div class="detail-row">
+                                    <span class="detail-label">Instructions:</span>
+                                    <span class="detail-value">${order.description}</span>
+                                </div>
+                                ` : ''}
+                                <div class="detail-row">
+                                    <span class="detail-label">Total Items:</span>
+                                    <span class="detail-value">${totalItems} item${totalItems !== 1 ? 's' : ''}</span>
+                                </div>
+                            </div>
+
+                            <div class="order-items">
+                                <div class="items-title">Order Items</div>
+                                ${order.items.map(item => {
+                                    const product = item.product_details;
+                                    const unitPrice = parseFloat(item.price_at_purchase);
+                                    const quantity = item.quantity || 1;
+                                    const subtotal = (unitPrice * quantity).toFixed(2);
+
+                                    return `
+                                        <div class="order-item">
+                                            <div class="item-info">
+                                                <div class="item-name">${product.product_name}</div>
+                                                <div class="item-details-row">
+                                                    <div class="item-category">${product.category || 'General'}</div>
+                                                    <div class="item-quantity">
+                                                        Qty: <span class="quantity-badge">${quantity}</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="item-pricing">
+                                                <div class="item-unit-price">Rs. ${unitPrice.toFixed(2)} each</div>
+                                                <div class="item-subtotal">Rs. ${subtotal}</div>
+                                            </div>
+                                        </div>
+                                    `;
+                                }).join('')}
+                                <div class="order-total">
+                                    <span>Total Amount:</span>
+                                    <span>Rs. ${parseFloat(order.total_amount).toFixed(2)}</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+            } catch (error) {
+                console.error('Error loading orders:', error);
+                container.innerHTML = '<p class="loading" style="color: #ef4444;">Error loading orders. Please try again later.</p>';
+            }
+        }
+    </script>
+</body>
+</html>
